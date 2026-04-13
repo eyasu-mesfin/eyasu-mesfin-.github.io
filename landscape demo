@@ -1,0 +1,269 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Leaf, Shovel, Trees, Star, Phone, MapPin, CheckCircle2, CalendarDays, ArrowRight, Sprout, BadgeDollarSign } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
+const services = [
+  {
+    icon: Trees,
+    title: "Landscape Design",
+    description: "Custom front yard and backyard designs that improve curb appeal and fit West Texas conditions.",
+  },
+  {
+    icon: Sprout,
+    title: "Lawn Care & Maintenance",
+    description: "Routine mowing, edging, cleanup, and seasonal upkeep to keep your property looking sharp year-round.",
+  },
+  {
+    icon: Shovel,
+    title: "Hardscaping",
+    description: "Patios, walkways, borders, and outdoor features that add structure, beauty, and long-term value.",
+  },
+];
+
+const stats = [
+  { value: "24/7", label: "Website lead capture" },
+  { value: "3x", label: "Faster quote requests" },
+  { value: "Local", label: "Built for Lubbock growth" },
+  { value: "Data", label: "Analytics-backed decisions" },
+];
+
+const testimonials = [
+  {
+    name: "Maria G.",
+    quote: "Our old online presence barely brought in calls. After launching a proper website, we started getting quote requests every week.",
+  },
+  {
+    name: "James R.",
+    quote: "The site made our company look more established, and the analytics helped us see which services were bringing the most leads.",
+  },
+  {
+    name: "Tanya P.",
+    quote: "Clean design, clear calls to action, and better visibility online. It helped turn visitors into real customers.",
+  },
+];
+
+const process = [
+  "Build a professional website tailored to your business and services",
+  "Set up lead forms, quote requests, and local SEO structure",
+  "Track traffic, customer behavior, and top-performing pages",
+  "Use analytics to improve conversions and grow profit over time",
+];
+
+export default function LubbockLandscapingWebsite() {
+  return (
+    <div className="min-h-screen bg-stone-50 text-stone-900">
+      <section className="relative overflow-hidden border-b border-stone-200 bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-800 text-white">
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute -top-24 right-0 h-80 w-80 rounded-full bg-lime-300 blur-3xl" />
+          <div className="absolute bottom-0 left-0 h-80 w-80 rounded-full bg-emerald-400 blur-3xl" />
+        </div>
+
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 py-16 md:px-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-24">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="space-y-6"
+          >
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm backdrop-blur">
+              <Leaf className="h-4 w-4" />
+              Landscaping websites + business analytics
+            </div>
+
+            <div className="space-y-4">
+              <h1 className="max-w-2xl text-4xl font-semibold tracking-tight md:text-5xl lg:text-6xl">
+                Grow your landscaping business online in a fast-growing city like Lubbock.
+              </h1>
+              <p className="max-w-xl text-base leading-7 text-emerald-50/90 md:text-lg">
+                A strong website helps you rank locally, capture more quote requests, and convert visitors into paying customers. I also offer business analytics to show what is working and where you can grow faster.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Button size="lg" className="rounded-2xl bg-white text-emerald-950 hover:bg-emerald-50">
+                Get a Free Website Review
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+              <Button size="lg" variant="outline" className="rounded-2xl border-white/30 bg-white/10 text-white hover:bg-white/20">
+                See Example Services
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 pt-4 md:grid-cols-4">
+              {stats.map((stat) => (
+                <div key={stat.label} className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur">
+                  <div className="text-2xl font-semibold">{stat.value}</div>
+                  <div className="mt-1 text-sm text-emerald-50/80">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.55, delay: 0.1 }}
+          >
+            <Card className="rounded-[28px] border-white/15 bg-white/95 text-stone-900 shadow-2xl">
+              <CardContent className="p-6 md:p-8">
+                <div className="mb-6 flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-emerald-700">Lead Capture Demo</p>
+                    <h2 className="text-2xl font-semibold">Request a Free Estimate</h2>
+                  </div>
+                  <div className="rounded-2xl bg-emerald-100 p-3 text-emerald-700">
+                    <CalendarDays className="h-5 w-5" />
+                  </div>
+                </div>
+
+                <div className="grid gap-4">
+                  <Input placeholder="Your name" className="h-12 rounded-xl" />
+                  <Input placeholder="Phone number" className="h-12 rounded-xl" />
+                  <Input placeholder="Email address" className="h-12 rounded-xl" />
+                  <Textarea placeholder="Tell us about your property or project" className="min-h-[120px] rounded-xl" />
+                  <Button className="h-12 rounded-xl bg-emerald-700 hover:bg-emerald-800">Submit Request</Button>
+                </div>
+
+                <div className="mt-6 grid gap-3 border-t border-stone-200 pt-6 text-sm text-stone-600">
+                  <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-700" /> Local SEO-ready structure</div>
+                  <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-700" /> Calls, forms, and quote tracking</div>
+                  <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-700" /> Analytics to improve lead quality</div>
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-16 md:px-10">
+        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700">Services</p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">Built for service companies that want more visibility and better leads.</h2>
+          </div>
+          <p className="max-w-xl text-stone-600">
+            This layout is ideal for landscaping, lawn care, irrigation, tree service, and outdoor living companies that want a cleaner online presence and measurable growth.
+          </p>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-3">
+          {services.map((service) => {
+            const Icon = service.icon;
+            return (
+              <Card key={service.title} className="rounded-[24px] border-stone-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <CardContent className="p-6">
+                  <div className="mb-5 inline-flex rounded-2xl bg-emerald-100 p-3 text-emerald-700">
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <h3 className="text-xl font-semibold">{service.title}</h3>
+                  <p className="mt-3 leading-7 text-stone-600">{service.description}</p>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="border-y border-stone-200 bg-white">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:px-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700">Why it works</p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
+              Your website should not just look good. It should help your business make better decisions.
+            </h2>
+            <p className="mt-4 max-w-2xl leading-7 text-stone-600">
+              I combine website design with business analytics so you can understand traffic sources, track lead conversions, and identify which services or pages create the most revenue opportunities.
+            </p>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-3xl bg-stone-50 p-5">
+                <div className="mb-3 inline-flex rounded-2xl bg-emerald-100 p-3 text-emerald-700">
+                  <Phone className="h-5 w-5" />
+                </div>
+                <h3 className="font-semibold">More calls and form fills</h3>
+                <p className="mt-2 text-sm leading-6 text-stone-600">Clear calls to action make it easier for customers to request estimates and book services.</p>
+              </div>
+              <div className="rounded-3xl bg-stone-50 p-5">
+                <div className="mb-3 inline-flex rounded-2xl bg-emerald-100 p-3 text-emerald-700">
+                  <BadgeDollarSign className="h-5 w-5" />
+                </div>
+                <h3 className="font-semibold">Smarter growth decisions</h3>
+                <p className="mt-2 text-sm leading-6 text-stone-600">Analytics reveal which pages, campaigns, and services deserve more of your time and budget.</p>
+              </div>
+            </div>
+          </div>
+
+          <Card className="rounded-[28px] border-stone-200 bg-stone-900 text-white shadow-xl">
+            <CardContent className="p-6 md:p-8">
+              <div className="mb-6 flex items-center gap-3">
+                <div className="rounded-2xl bg-white/10 p-3">
+                  <MapPin className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-sm text-stone-300">Growth workflow</p>
+                  <h3 className="text-2xl font-semibold">From traffic to profit</h3>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                {process.map((step, index) => (
+                  <div key={step} className="flex gap-4 rounded-2xl border border-white/10 bg-white/5 p-4">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-sm font-semibold text-emerald-300">
+                      {index + 1}
+                    </div>
+                    <p className="leading-7 text-stone-100">{step}</p>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-16 md:px-10">
+        <div className="mb-10 max-w-2xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700">Social proof</p>
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">A more professional website creates trust before the first call.</h2>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-3">
+          {testimonials.map((item) => (
+            <Card key={item.name} className="rounded-[24px] border-stone-200 bg-white shadow-sm">
+              <CardContent className="p-6">
+                <div className="mb-4 flex items-center gap-1 text-amber-500">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-current" />
+                  ))}
+                </div>
+                <p className="leading-7 text-stone-700">“{item.quote}”</p>
+                <p className="mt-4 font-medium text-stone-900">{item.name}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-emerald-900 text-white">
+        <div className="mx-auto max-w-7xl px-6 py-16 md:px-10">
+          <div className="flex flex-col gap-6 rounded-[32px] border border-white/10 bg-white/5 p-8 backdrop-blur md:flex-row md:items-center md:justify-between md:p-10">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-200">Get started</p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">Need a landscaping website that actually helps grow the business?</h2>
+              <p className="mt-3 leading-7 text-emerald-50/85">
+                I can build the website and set up analytics so you can attract more traffic, capture more leads, and optimize for stronger results.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Button size="lg" className="rounded-2xl bg-white text-emerald-950 hover:bg-emerald-50">Book a Consultation</Button>
+              <Button size="lg" variant="outline" className="rounded-2xl border-white/25 bg-white/10 text-white hover:bg-white/20">View My Services</Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
