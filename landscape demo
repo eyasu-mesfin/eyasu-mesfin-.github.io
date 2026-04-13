@@ -1,269 +1,638 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { Leaf, Shovel, Trees, Star, Phone, MapPin, CheckCircle2, CalendarDays, ArrowRight, Sprout, BadgeDollarSign } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How a Website Grows Your Landscaping Business in Lubbock</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-const services = [
-  {
-    icon: Trees,
-    title: "Landscape Design",
-    description: "Custom front yard and backyard designs that improve curb appeal and fit West Texas conditions.",
-  },
-  {
-    icon: Sprout,
-    title: "Lawn Care & Maintenance",
-    description: "Routine mowing, edging, cleanup, and seasonal upkeep to keep your property looking sharp year-round.",
-  },
-  {
-    icon: Shovel,
-    title: "Hardscaping",
-    description: "Patios, walkways, borders, and outdoor features that add structure, beauty, and long-term value.",
-  },
-];
+  :root {
+    --green-dark: #1a2e1e;
+    --green-mid: #2d4f35;
+    --green-light: #4a7c5a;
+    --cream: #f5f0e8;
+    --warm: #e8dfc8;
+    --gold: #c8a84b;
+    --text: #1a2e1e;
+    --text-muted: #5a6e5a;
+  }
 
-const stats = [
-  { value: "24/7", label: "Website lead capture" },
-  { value: "3x", label: "Faster quote requests" },
-  { value: "Local", label: "Built for Lubbock growth" },
-  { value: "Data", label: "Analytics-backed decisions" },
-];
+  html { scroll-behavior: smooth; }
 
-const testimonials = [
-  {
-    name: "Maria G.",
-    quote: "Our old online presence barely brought in calls. After launching a proper website, we started getting quote requests every week.",
-  },
-  {
-    name: "James R.",
-    quote: "The site made our company look more established, and the analytics helped us see which services were bringing the most leads.",
-  },
-  {
-    name: "Tanya P.",
-    quote: "Clean design, clear calls to action, and better visibility online. It helped turn visitors into real customers.",
-  },
-];
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
 
-const process = [
-  "Build a professional website tailored to your business and services",
-  "Set up lead forms, quote requests, and local SEO structure",
-  "Track traffic, customer behavior, and top-performing pages",
-  "Use analytics to improve conversions and grow profit over time",
-];
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--green-dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
 
-export default function LubbockLandscapingWebsite() {
-  return (
-    <div className="min-h-screen bg-stone-50 text-stone-900">
-      <section className="relative overflow-hidden border-b border-stone-200 bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-800 text-white">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute -top-24 right-0 h-80 w-80 rounded-full bg-lime-300 blur-3xl" />
-          <div className="absolute bottom-0 left-0 h-80 w-80 rounded-full bg-emerald-400 blur-3xl" />
-        </div>
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(74,124,90,0.25) 0%, transparent 60%);
+    pointer-events: none;
+  }
 
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 py-16 md:px-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-24">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="space-y-6"
-          >
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm backdrop-blur">
-              <Leaf className="h-4 w-4" />
-              Landscaping websites + business analytics
-            </div>
+  .hero-left {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
 
-            <div className="space-y-4">
-              <h1 className="max-w-2xl text-4xl font-semibold tracking-tight md:text-5xl lg:text-6xl">
-                Grow your landscaping business online in a fast-growing city like Lubbock.
-              </h1>
-              <p className="max-w-xl text-base leading-7 text-emerald-50/90 md:text-lg">
-                A strong website helps you rank locally, capture more quote requests, and convert visitors into paying customers. I also offer business analytics to show what is working and where you can grow faster.
-              </p>
-            </div>
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(200,168,75,0.4);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 2px;
+    margin-bottom: 40px;
+    width: fit-content;
+  }
 
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button size="lg" className="rounded-2xl bg-white text-emerald-950 hover:bg-emerald-50">
-                Get a Free Website Review
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-              <Button size="lg" variant="outline" className="rounded-2xl border-white/30 bg-white/10 text-white hover:bg-white/20">
-                See Example Services
-              </Button>
-            </div>
+  .hero-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s ease-in-out infinite;
+  }
 
-            <div className="grid grid-cols-2 gap-4 pt-4 md:grid-cols-4">
-              {stats.map((stat) => (
-                <div key={stat.label} className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur">
-                  <div className="text-2xl font-semibold">{stat.value}</div>
-                  <div className="mt-1 text-sm text-emerald-50/80">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.55, delay: 0.1 }}
-          >
-            <Card className="rounded-[28px] border-white/15 bg-white/95 text-stone-900 shadow-2xl">
-              <CardContent className="p-6 md:p-8">
-                <div className="mb-6 flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-medium text-emerald-700">Lead Capture Demo</p>
-                    <h2 className="text-2xl font-semibold">Request a Free Estimate</h2>
-                  </div>
-                  <div className="rounded-2xl bg-emerald-100 p-3 text-emerald-700">
-                    <CalendarDays className="h-5 w-5" />
-                  </div>
-                </div>
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 7vw, 88px);
+    line-height: 0.95;
+    color: var(--cream);
+    letter-spacing: 0.02em;
+    margin-bottom: 28px;
+  }
 
-                <div className="grid gap-4">
-                  <Input placeholder="Your name" className="h-12 rounded-xl" />
-                  <Input placeholder="Phone number" className="h-12 rounded-xl" />
-                  <Input placeholder="Email address" className="h-12 rounded-xl" />
-                  <Textarea placeholder="Tell us about your property or project" className="min-h-[120px] rounded-xl" />
-                  <Button className="h-12 rounded-xl bg-emerald-700 hover:bg-emerald-800">Submit Request</Button>
-                </div>
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+    display: block;
+  }
 
-                <div className="mt-6 grid gap-3 border-t border-stone-200 pt-6 text-sm text-stone-600">
-                  <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-700" /> Local SEO-ready structure</div>
-                  <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-700" /> Calls, forms, and quote tracking</div>
-                  <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-700" /> Analytics to improve lead quality</div>
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
-        </div>
-      </section>
+  .hero-desc {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    line-height: 1.65;
+    color: rgba(245,240,232,0.7);
+    max-width: 420px;
+    margin-bottom: 48px;
+    font-style: italic;
+  }
 
-      <section className="mx-auto max-w-7xl px-6 py-16 md:px-10">
-        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700">Services</p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">Built for service companies that want more visibility and better leads.</h2>
-          </div>
-          <p className="max-w-xl text-stone-600">
-            This layout is ideal for landscaping, lawn care, irrigation, tree service, and outdoor living companies that want a cleaner online presence and measurable growth.
-          </p>
-        </div>
+  .hero-cta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {services.map((service) => {
-            const Icon = service.icon;
-            return (
-              <Card key={service.title} className="rounded-[24px] border-stone-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                <CardContent className="p-6">
-                  <div className="mb-5 inline-flex rounded-2xl bg-emerald-100 p-3 text-emerald-700">
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="text-xl font-semibold">{service.title}</h3>
-                  <p className="mt-3 leading-7 text-stone-600">{service.description}</p>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
-      </section>
+  .btn-primary {
+    background: var(--gold);
+    color: var(--green-dark);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    border: none;
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #d4b55e; transform: translateY(-1px); }
 
-      <section className="border-y border-stone-200 bg-white">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:px-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700">Why it works</p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
-              Your website should not just look good. It should help your business make better decisions.
-            </h2>
-            <p className="mt-4 max-w-2xl leading-7 text-stone-600">
-              I combine website design with business analytics so you can understand traffic sources, track lead conversions, and identify which services or pages create the most revenue opportunities.
-            </p>
+  .btn-ghost {
+    color: rgba(245,240,232,0.6);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--cream); }
+  .btn-ghost::after { content: '↓'; font-size: 16px; }
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-3xl bg-stone-50 p-5">
-                <div className="mb-3 inline-flex rounded-2xl bg-emerald-100 p-3 text-emerald-700">
-                  <Phone className="h-5 w-5" />
-                </div>
-                <h3 className="font-semibold">More calls and form fills</h3>
-                <p className="mt-2 text-sm leading-6 text-stone-600">Clear calls to action make it easier for customers to request estimates and book services.</p>
-              </div>
-              <div className="rounded-3xl bg-stone-50 p-5">
-                <div className="mb-3 inline-flex rounded-2xl bg-emerald-100 p-3 text-emerald-700">
-                  <BadgeDollarSign className="h-5 w-5" />
-                </div>
-                <h3 className="font-semibold">Smarter growth decisions</h3>
-                <p className="mt-2 text-sm leading-6 text-stone-600">Analytics reveal which pages, campaigns, and services deserve more of your time and budget.</p>
-              </div>
-            </div>
-          </div>
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
 
-          <Card className="rounded-[28px] border-stone-200 bg-stone-900 text-white shadow-xl">
-            <CardContent className="p-6 md:p-8">
-              <div className="mb-6 flex items-center gap-3">
-                <div className="rounded-2xl bg-white/10 p-3">
-                  <MapPin className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="text-sm text-stone-300">Growth workflow</p>
-                  <h3 className="text-2xl font-semibold">From traffic to profit</h3>
-                </div>
-              </div>
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.7) contrast(1.1);
+    mix-blend-mode: luminosity;
+    opacity: 0.45;
+  }
 
-              <div className="space-y-4">
-                {process.map((step, index) => (
-                  <div key={step} className="flex gap-4 rounded-2xl border border-white/10 bg-white/5 p-4">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-sm font-semibold text-emerald-300">
-                      {index + 1}
-                    </div>
-                    <p className="leading-7 text-stone-100">{step}</p>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
+  .hero-right::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--green-dark) 0%, transparent 40%);
+  }
 
-      <section className="mx-auto max-w-7xl px-6 py-16 md:px-10">
-        <div className="mb-10 max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700">Social proof</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">A more professional website creates trust before the first call.</h2>
-        </div>
+  .hero-stats {
+    position: absolute;
+    bottom: 48px;
+    right: 48px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: right;
+  }
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {testimonials.map((item) => (
-            <Card key={item.name} className="rounded-[24px] border-stone-200 bg-white shadow-sm">
-              <CardContent className="p-6">
-                <div className="mb-4 flex items-center gap-1 text-amber-500">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-current" />
-                  ))}
-                </div>
-                <p className="leading-7 text-stone-700">“{item.quote}”</p>
-                <p className="mt-4 font-medium text-stone-900">{item.name}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
 
-      <section className="bg-emerald-900 text-white">
-        <div className="mx-auto max-w-7xl px-6 py-16 md:px-10">
-          <div className="flex flex-col gap-6 rounded-[32px] border border-white/10 bg-white/5 p-8 backdrop-blur md:flex-row md:items-center md:justify-between md:p-10">
-            <div className="max-w-2xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-200">Get started</p>
-              <h2 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">Need a landscaping website that actually helps grow the business?</h2>
-              <p className="mt-3 leading-7 text-emerald-50/85">
-                I can build the website and set up analytics so you can attract more traffic, capture more leads, and optimize for stronger results.
-              </p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button size="lg" className="rounded-2xl bg-white text-emerald-950 hover:bg-emerald-50">Book a Consultation</Button>
-              <Button size="lg" variant="outline" className="rounded-2xl border-white/25 bg-white/10 text-white hover:bg-white/20">View My Services</Button>
-            </div>
-          </div>
-        </div>
-      </section>
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    margin-top: 2px;
+  }
+
+  /* SECTION BASE */
+  section { padding: 100px 60px; max-width: 1200px; margin: 0 auto; }
+
+  .section-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    color: rgba(45,79,53,0.08);
+    line-height: 1;
+    margin-bottom: -20px;
+    letter-spacing: 0.02em;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 5vw, 62px);
+    letter-spacing: 0.02em;
+    line-height: 1.0;
+    color: var(--green-dark);
+    margin-bottom: 24px;
+  }
+
+  .lead {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    font-style: italic;
+    max-width: 640px;
+    margin-bottom: 48px;
+  }
+
+  /* SCRIPT SECTIONS */
+  .script-block {
+    background: var(--green-dark);
+    color: var(--cream);
+    padding: 100px 0;
+  }
+
+  .script-block > .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .script-block .section-number { color: rgba(245,240,232,0.06); }
+  .script-block h2 { color: var(--cream); }
+  .script-block .section-tag { color: var(--gold); }
+  .script-block .lead { color: rgba(245,240,232,0.6); }
+
+  .step-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: rgba(245,240,232,0.1);
+    border: 1px solid rgba(245,240,232,0.1);
+    margin-top: 56px;
+  }
+
+  .step-item {
+    background: var(--green-dark);
+    padding: 40px 36px;
+    transition: background 0.25s;
+  }
+  .step-item:hover { background: var(--green-mid); }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 16px;
+    opacity: 0.7;
+  }
+
+  .step-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+
+  .step-body {
+    font-size: 14px;
+    line-height: 1.75;
+    color: rgba(245,240,232,0.55);
+  }
+
+  /* LIGHT SECTIONS */
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 56px;
+    align-items: start;
+  }
+
+  .reason-card {
+    border-left: 3px solid var(--green-light);
+    padding-left: 28px;
+    padding-bottom: 8px;
+  }
+
+  .reason-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.03em;
+    color: var(--green-dark);
+    margin-bottom: 10px;
+  }
+
+  .reason-card p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-muted);
+  }
+
+  /* SCRIPT TEXT SECTION */
+  .script-text-section {
+    background: var(--warm);
+    padding: 100px 0;
+  }
+
+  .script-text-section > .inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .script-line {
+    border-bottom: 1px solid rgba(26,46,30,0.12);
+    padding: 32px 0;
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .script-line:last-child { border-bottom: none; }
+
+  .line-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    padding-top: 4px;
+    font-weight: 500;
+  }
+
+  .line-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .line-note {
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-style: normal;
+    color: var(--text-muted);
+    margin-top: 8px;
+    line-height: 1.65;
+  }
+
+  /* RESULTS SECTION */
+  .results-strip {
+    background: var(--gold);
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .results-inner {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .result-block {
+    flex: 1;
+    padding: 60px 48px;
+    border-right: 1px solid rgba(26,46,30,0.15);
+    text-align: center;
+  }
+  .result-block:last-child { border-right: none; }
+
+  .result-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--green-dark);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .result-desc {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(26,46,30,0.65);
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  .page-footer {
+    background: var(--green-dark);
+    padding: 64px 60px;
+    text-align: center;
+  }
+
+  .page-footer h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--cream);
+    letter-spacing: 0.03em;
+    margin-bottom: 16px;
+  }
+
+  .page-footer p {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 40px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin: 24px 0;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { height: 280px; }
+    .hero-left { padding: 60px 28px; }
+    section { padding: 60px 28px; }
+    .script-block > .inner { padding: 0 28px; }
+    .script-text-section > .inner { padding: 0 28px; }
+    .reasons-grid { grid-template-columns: 1fr; }
+    .results-inner { flex-direction: column; }
+    .result-block { border-right: none; border-bottom: 1px solid rgba(26,46,30,0.15); }
+    .script-line { grid-template-columns: 1fr; gap: 4px; }
+    .hero-stats { bottom: 20px; right: 20px; }
+    .page-footer { padding: 60px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Lubbock, TX — Growing Market</div>
+    <h1>Your Work<em>Deserves to Be Found.</em></h1>
+    <p class="hero-desc">A script for how a professional website turns a great landscaping crew into a lead-generating machine in one of Texas's fastest-growing cities.</p>
+    <div class="hero-cta">
+      <a href="#script" class="btn-primary">Read the Script</a>
+      <a href="#why" class="btn-ghost">Why it matters</a>
     </div>
-  );
-}
+  </div>
+  <div class="hero-right">
+    <img src="workers.jpg" alt="Landscaping crew at work in Lubbock" class="hero-img" />
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">260K+</div>
+        <div class="stat-label">People in Lubbock</div>
+      </div>
+      <div>
+        <div class="stat-num">97%</div>
+        <div class="stat-label">Search before calling</div>
+      </div>
+      <div>
+        <div class="stat-num">3X</div>
+        <div class="stat-label">More leads vs. no site</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY SECTION -->
+<div id="why">
+<section>
+  <div class="section-number">01</div>
+  <span class="section-tag">The Opportunity</span>
+  <h2>Lubbock Is Growing.<br>Your Competition Isn't Ready.</h2>
+  <p class="lead">New subdivisions, new homes, new businesses — all needing landscaping. The question is whether they find you or your competitor first.</p>
+  <div class="reasons-grid">
+    <div class="reason-card">
+      <h3>New Construction Is Booming</h3>
+      <p>Lubbock consistently ranks among the fastest-growing metros in Texas. Every new home is a potential customer who needs lawn care, irrigation, and design — and they go to Google first.</p>
+    </div>
+    <div class="reason-card">
+      <h3>Most Local Crews Have Weak Web Presence</h3>
+      <p>The majority of local landscaping businesses rely entirely on word-of-mouth. A clean, fast, mobile-ready site instantly makes you look like the most professional option in the market.</p>
+    </div>
+    <div class="reason-card">
+      <h3>Mobile Search = Immediate Intent</h3>
+      <p>Someone driving through a neighborhood sees an overgrown yard and pulls out their phone. If you're not showing up in "landscaping near me" results, that job goes to whoever is.</p>
+    </div>
+    <div class="reason-card">
+      <h3>A Website Works While You Work</h3>
+      <p>Your crew is on the job from 7am to 5pm. A good website captures leads at 9pm when homeowners are planning their weekends — no extra labor required.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- SCRIPT SECTION -->
+<div class="script-block" id="script">
+  <div class="inner">
+    <div class="section-number">02</div>
+    <span class="section-tag">The Script</span>
+    <h2>How To Tell This Story<br>To Get More Business</h2>
+    <p class="lead">Use these talking points for a video pitch, a sales call, a social media post, or a meeting with a potential business partner.</p>
+
+    <div class="step-grid">
+      <div class="step-item">
+        <div class="step-num">01</div>
+        <div class="step-title">Open With the Problem</div>
+        <div class="step-body">Start by naming what every homeowner in Lubbock experiences: a yard that's hard to manage in West Texas heat, and no idea who to trust. Position your business as the answer that's easy to find.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">02</div>
+        <div class="step-title">Show the Proof</div>
+        <div class="step-body">Real photos of real work in Lubbock neighborhoods. Before/after shots of actual projects. A crew that shows up on time. This is more persuasive than any design element — authenticity converts.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">03</div>
+        <div class="step-title">Make It Easy to Act</div>
+        <div class="step-body">One clear call to action: get a free estimate. Phone number visible at the top of every page. A short form that takes under 60 seconds to fill out. Reduce every possible point of friction.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">04</div>
+        <div class="step-title">Earn Trust With Reviews</div>
+        <div class="step-body">Three or four real customer quotes — from Lubbock zip codes people recognize — eliminate hesitation. "West Lubbock homeowner" hits differently than a generic testimonial from an unknown city.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">05</div>
+        <div class="step-title">Target the Right Keywords</div>
+        <div class="step-body">Phrases like "lawn care Lubbock TX," "sprinkler repair near me," and "landscape design South Lubbock" pull in people actively searching. Build your page content around what they actually type.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">06</div>
+        <div class="step-title">Track What Works</div>
+        <div class="step-body">Set up basic analytics to see which services get the most clicks, what pages lead to contact form fills, and where your traffic comes from. Invest more in what's working and cut what isn't.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPT TEXT -->
+<div class="script-text-section">
+  <div class="inner">
+    <span class="section-tag">Word for Word</span>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,5vw,62px);letter-spacing:0.02em;color:var(--green-dark);margin-bottom:16px;">The Pitch, Line by Line</h2>
+    <div class="divider"></div>
+
+    <div class="script-line">
+      <div class="line-label">Hook</div>
+      <div class="line-text">"Right now, someone in Lubbock is searching for a landscaper on their phone. The question is whether they find you — or your competitor."
+        <div class="line-note">Use this to open a video, a social post, or a conversation with a potential client. It's immediate and local.</div>
+      </div>
+    </div>
+
+    <div class="script-line">
+      <div class="line-label">Problem</div>
+      <div class="line-text">"Most landscaping companies in Lubbock do great work. But if your website looks outdated or you don't have one at all, you're invisible to the people who need you most."
+        <div class="line-note">Acknowledge that skill isn't the issue — visibility is. This reframes the conversation from "I'm already good" to "I need to be found."</div>
+      </div>
+    </div>
+
+    <div class="script-line">
+      <div class="line-label">City Angle</div>
+      <div class="line-text">"Lubbock is one of the fastest-growing cities in Texas. New homes, new developments, new businesses — every single one of them needs outdoor work done. That's your market, and it's expanding every year."
+        <div class="line-note">Ground the pitch in local reality. Use specific Lubbock growth data when possible.</div>
+      </div>
+    </div>
+
+    <div class="script-line">
+      <div class="line-label">Solution</div>
+      <div class="line-text">"A professional website with your services, real photos of your work, and a simple way to request an estimate turns your existing reputation into new business every single week."
+        <div class="line-note">Keep it concrete. Don't say "digital presence" — say website, photos, and estimate form.</div>
+      </div>
+    </div>
+
+    <div class="script-line">
+      <div class="line-label">Proof</div>
+      <div class="line-text">"When a homeowner in Slide Road or South Overton sees photos of a yard that looks like their neighbor's — done by your crew — that's the moment they pick up the phone."
+        <div class="line-note">Use Lubbock neighborhood names. Specificity builds trust faster than generic claims.</div>
+      </div>
+    </div>
+
+    <div class="script-line">
+      <div class="line-label">Close</div>
+      <div class="line-text">"You're already doing the hard part. Let your website do the selling."
+        <div class="line-note">Short, clean close. Works as a final line in a video, a social caption, or a follow-up message.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS STRIP -->
+<div class="results-strip">
+  <div class="results-inner">
+    <div class="result-block">
+      <div class="result-big">68%</div>
+      <div class="result-desc">of consumers look up a local business online before visiting or calling</div>
+    </div>
+    <div class="result-block">
+      <div class="result-big">46%</div>
+      <div class="result-desc">of all Google searches are looking for local information</div>
+    </div>
+    <div class="result-block">
+      <div class="result-big">76%</div>
+      <div class="result-desc">of people who search for something nearby on mobile visit a business within a day</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="page-footer">
+  <h3>Ready to be the first result they find?</h3>
+  <p>Your crew does the work. Your website does the selling.</p>
+  <a href="mailto:hello@example.com" class="btn-primary">Get Started in Lubbock</a>
+</div>
+
+</body>
+</html>
